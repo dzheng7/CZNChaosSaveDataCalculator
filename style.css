@@ -1,0 +1,393 @@
+/* ==============================
+   GLOBAL RESETS & BASE STYLES
+============================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.container {
+    margin: 0 auto;
+    max-width: 1400px;
+}
+
+/* ==============================
+   HEADINGS & TITLES
+============================== */
+h1 {
+    color: #ff6b9d;
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    text-align: center;
+    text-shadow: 0 2px 10px rgba(255, 107, 157, 0.3);
+}
+
+/* ==============================
+   WRAPPERS & LAYOUT
+============================== */
+.orgs-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+.bottom-inputs,
+.sub-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ==============================
+   CARD STYLES
+============================== */
+.org-card,
+.total-card {
+    background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+    border: 2px solid #ff6b9d;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+.org-card {
+    padding: 25px;
+    width: 340px;
+}
+
+.total-card {
+    margin: 10px auto;
+    padding: 10px;
+    width: max-content;
+}
+
+/* ==============================
+   INPUT GROUPS
+============================== */
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group h3 {
+    color: #ff9db0;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+}
+
+/* Input Rows */
+.input-row {
+    align-items: center;
+    display: flex;
+    gap: 10px;
+}
+
+.input-row input {
+    background-color: #1a1a1a;
+    border: 1px solid #444;
+    border-radius: 4px;
+    color: #fff;
+    flex: 1;
+    font-weight: 500;
+    padding: 8px;
+    text-align: center;
+}
+
+.input-row input:focus {
+    border-color: #ff6b9d;
+    box-shadow: 0 0 5px rgba(255, 107, 157, 0.3);
+    outline: none;
+}
+
+/* ==============================
+   CHAOS TIER
+============================== */
+.chaos-tier {
+    align-items: center;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.chaos-tier input {
+    font-size: 16px;
+    height: 2em;
+    padding: 0;
+    width: 40px;
+}
+
+.chaos-tier label {
+    font-weight: bold;
+}
+
+/* ==============================
+   LABELS
+============================== */
+.stat-label,
+.bottom-input-label,
+.bottom-input-label-2,
+.sub-input-label {
+    color: #ff9db0;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.stat-label {
+    color: #bbb;
+    width: 60px;
+}
+
+/* ==============================
+   NAME INPUT
+============================== */
+.org-name-input {
+    background-color: #1a1a1a;
+    border: 2px solid #ff6b9d;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    padding: 12px;
+    text-align: center;
+    width: 100%;
+}
+
+.org-name-input:focus {
+    box-shadow: 0 0 10px rgba(255, 107, 157, 0.5);
+    outline: none;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+button:hover,
+.new-run:hover {
+    transform: scale(1.05);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.btn-group {
+    display: flex;
+    gap: 5px;
+    margin: -5px auto;
+}
+
+.number-button-sub {
+    background-color: #ff6b9d;
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    height: 32px;
+    transition: all 0.2s;
+    width: 32px;
+}
+
+.number-button-add {
+    background-color: #ff6b9d;
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    height: 32px;
+    transition: all 0.2s;
+    width: 32px;
+}
+
+/* ==============================
+   RUN & INPUT SECTIONS
+============================== */
+.new-run {
+    background-color: #9a9a9a;
+    border-radius: 4px;
+    margin-bottom: 5px;
+    padding: 5px;
+    position: relative;
+    width: max-content;
+}
+
+.bottom-inputs {
+    margin-bottom: 15px;
+    margin-top: 5px;
+    position: relative;
+}
+
+.bottom-input-wrapper,
+.sub-input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.bottom-inputs input,
+.sub-inputs input {
+    background-color: #1a1a1a;
+    border: 1px solid #444;
+    border-radius: 4px;
+    color: #fff;
+    font-weight: 500;
+    padding: 5px;
+    text-align: center;
+}
+
+.sub-inputs input {
+    padding: 10px;
+}
+
+.bottom-inputs input:focus,
+.sub-inputs input:focus {
+    border-color: #ff6b9d;
+    box-shadow: 0 0 5px rgba(255, 107, 157, 0.3);
+    outline: none;
+}
+
+/* ==============================
+   TOOLTIP
+============================== */
+.tooltip-wrapper {
+    display: inline-block;
+    margin: 0 auto;
+    position: relative;
+}
+
+.tooltip-wrapper:hover::after {
+    background-color: #333;
+    border-radius: 4px;
+    color: #fff;
+    content: attr(data-tooltip);
+    font-size: 12px;
+    padding: 8px;
+    position: absolute;
+    right: 103%;
+    white-space: pre-wrap;
+    width: max-content;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ==============================
+   SELECT & DROPDOWN
+============================== */
+select {
+    appearance: none;
+    background-color: #1a1a1a;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-position: right 10px center;
+    background-repeat: no-repeat;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    max-width: 300px;
+    padding: 10px 12px;
+    padding-right: 35px;
+    transition: all 0.2s;
+    width: 100%;
+}
+
+select:hover {
+    border-color: #999;
+}
+
+select:focus {
+    border-color: #0066cc;
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+    outline: none;
+}
+
+/* Dropdown Button */
+.dropdown-button {
+    align-items: center;
+    background-color: #9a9a9a;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    font-size: 14px;
+    justify-content: space-between;
+    padding: 10px 12px;
+    text-align: left;
+    transition: all 0.2s;
+    width: 100%;
+}
+
+.dropdown-button:hover {
+    border-color: #0066cc;
+}
+
+.dropdown-button.active {
+    border-color: #0066cc;
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.15);
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+    background-color: #9a9a9a;
+    border: 2px solid #ddd;
+    border-radius: 0 0 6px 6px;
+    border-top: none;
+    display: none;
+    left: 0;
+    max-height: 300px;
+    overflow-y: auto;
+    position: absolute;
+    color: black;
+    right: 0;
+    top: 100%;
+    z-index: 10;
+}
+
+.dropdown-menu.active {
+    display: block;
+}
+
+.dropdown-item {
+    cursor: pointer;
+    padding: 10px 12px;
+    transition: background-color 0.2s;
+}
+
+.dropdown-item:hover {
+    background-color: #e6f0ff;
+}
+
+.dropdown-item.selected {
+    background-color: #0066cc;
+    color: white;
+}
+
+/* Dropdown Arrow */
+.arrow {
+    display: inline-block;
+    transition: transform 0.2s;
+}
+
+.arrow.rotated {
+    transform: rotate(180deg);
+}
+
+.dropdown-container {
+    max-width: 300px;
+    position: relative;
+    width: 100%;
+}

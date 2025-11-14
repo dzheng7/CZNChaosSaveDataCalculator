@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chaos Save Data Tracker</title>
+    <script src="calc.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Chaos Save Data Tracker</h1>
+        <div class="chaos-tier">
+            <label class="bottom-input-label-2" for="tierInput">Chaos Tier:</label>
+            <input type="number" class="org-name-input" id="tierInput" placeholder="1" value="1"><br>
+        </div>
+        <div class="chaos-tier">
+            <button id="new-run" class="new-run">New Run</button>
+            <br>
+        </div>
+
+        <div class="orgs-wrapper">
+            <div class="org-card">
+                <div class="dropdown-container">
+                    <button class="dropdown-button">-- Find character -- <span class="arrow">▼</span></button>
+                    <div class="dropdown-menu"></div>
+                </div>
+                <!--<input type="text" class="org-name-input" placeholder="Character 1" value="">-->
+
+                <div class="input-group">
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="20">
+                            <label class="bottom-input-label">Neutral Card</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-1" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-1" id="c1-neutral" value="0">
+                            <button class="number-button-add character-1" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="10">
+                            <label class="bottom-input-label">Neutral Epiphany</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-1" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-1" id="c1-epiphany" value="0">
+                            <button class="number-button-add character-1" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="80">
+                            <label class="bottom-input-label">Monster Card</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-1" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-1" id="c1-monster" value="0">
+                            <button class="number-button-add character-1" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="20">
+                            <label class="bottom-input-label">Forbidden Card</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-1" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-1" id="c1-forbidden" value="0">
+                            <button class="number-button-add character-1" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="20">
+                            <label class="bottom-input-label">Divine Epiphany</label>
+                        </div> 
+                        <div class="btn-group">
+                            <button class="number-button-sub character-1" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-1" id="c1-divine" value="0">
+                            <button class="number-button-add character-1" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="10">
+                            <label class="bottom-input-label">Card Conversion</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-1" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-1" id="c1-conversion" value="0">
+                            <button class="number-button-add character-1" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="1st: 0&#10;2nd: 10&#10;3rd: 30&#10;4th: 50&#10;5th: 70">
+                            <label class="bottom-input-label">Card Copy</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-1" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-1" id="c1-copy" value="0">
+                            <button class="number-button-add character-1" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="1st: 20&#10;2nd: 30&#10;3rd: 50&#10;4th: 70&#10;5th: 90">
+                            <label class="bottom-input-label">Base Kit Card Removal</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-1" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-1" id="c1-base-removal" value="0">
+                            <button class="number-button-add character-1" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="1st: 0&#10;2nd: 10&#10;3rd: 30&#10;4th: 50&#10;5th: 70">
+                            <label class="bottom-input-label">Other Card Removal</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-1" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-1" id="c1-other-removal" value="0">
+                            <button class="number-button-add character-1" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="total-card">
+                        Max Cost: <span class="maxCost">90</span><br>
+                        Total: <span id="char1Total">0</span>
+
+                    </div>
+                </div>
+                
+                <!--<div class="bottom-inputs">
+                    <div class="bottom-input-wrapper">
+                        <label class="bottom-input-label">Additional 1</label>
+                        <input type="number" value="0">
+                    </div>
+                    <div class="bottom-input-wrapper">
+                        <label class="bottom-input-label">Additional 2</label>
+                        <input type="number" value="0">
+                    </div>
+                </div>-->
+            </div>
+            
+            <div class="org-card">
+                <div class="dropdown-container">
+                    <button class="dropdown-button">-- Find character -- <span class="arrow">▼</span></button>
+                    <div class="dropdown-menu"></div>
+                </div>
+                <!--<input type="text" class="org-name-input" placeholder="Character 1" value="">-->
+
+                <div class="input-group">
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="20">
+                            <label class="bottom-input-label">Neutral Card</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-2" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-2" id="c2-neutral" value="0">
+                            <button class="number-button-add character-2" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="10">
+                            <label class="bottom-input-label">Neutral Epiphany</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-2" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-2" id="c2-epiphany" value="0">
+                            <button class="number-button-add character-2" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="80">
+                            <label class="bottom-input-label">Monster Card</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-2" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-2" id="c2-monster" value="0">
+                            <button class="number-button-add character-2" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="20">
+                            <label class="bottom-input-label">Forbidden Card</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-2" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-2" id="c2-forbidden" value="0">
+                            <button class="number-button-add character-2" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="20">
+                            <label class="bottom-input-label">Divine Epiphany</label>
+                        </div> 
+                        <div class="btn-group">
+                            <button class="number-button-sub character-2" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-2" id="c2-divine" value="0">
+                            <button class="number-button-add character-2" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="10">
+                            <label class="bottom-input-label">Card Conversion</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-2" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-2" id="c2-conversion" value="0">
+                            <button class="number-button-add character-2" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="1st: 0&#10;2nd: 10&#10;3rd: 30&#10;4th: 50&#10;5th: 70">
+                            <label class="bottom-input-label">Card Copy</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-2" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-2" id="c2-copy" value="0">
+                            <button class="number-button-add character-2" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="1st: 20&#10;2nd: 30&#10;3rd: 50&#10;4th: 70&#10;5th: 90">
+                            <label class="bottom-input-label">Base Kit Card Removal</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-2" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-2" id="c2-base-removal" value="0">
+                            <button class="number-button-add character-2" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="1st: 0&#10;2nd: 10&#10;3rd: 30&#10;4th: 50&#10;5th: 70">
+                            <label class="bottom-input-label">Other Card Removal</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-2" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-2" id="c2-other-removal" value="0">
+                            <button class="number-button-add character-2" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="total-card">
+                        Max Cost: <span class="maxCost">90</span><br>
+                        Total: <span id="char2Total">0</span>
+
+                    </div>
+                </div>
+                
+                <!--<div class="bottom-inputs">
+                    <div class="bottom-input-wrapper">
+                        <label class="bottom-input-label">Additional 1</label>
+                        <input type="number" value="0">
+                    </div>
+                    <div class="bottom-input-wrapper">
+                        <label class="bottom-input-label">Additional 2</label>
+                        <input type="number" value="0">
+                    </div>
+                </div>-->
+            </div>
+
+            <div class="org-card">
+                <div class="dropdown-container">
+                    <button class="dropdown-button">-- Find character -- <span class="arrow">▼</span></button>
+                    <div class="dropdown-menu"></div>
+                </div>
+                <!--<input type="text" class="org-name-input" placeholder="Character 1" value="">-->
+
+                <div class="input-group">
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="20">
+                            <label class="bottom-input-label">Neutral Card</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-3" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-3" id="c3-neutral" value="0">
+                            <button class="number-button-add character-3" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="10">
+                            <label class="bottom-input-label">Neutral Epiphany</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-3" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-3" id="c3-epiphany" value="0">
+                            <button class="number-button-add character-3" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="80">
+                            <label class="bottom-input-label">Monster Card</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-3" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-3" id="c3-monster" value="0">
+                            <button class="number-button-add character-3" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="20">
+                            <label class="bottom-input-label">Forbidden Card</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-3" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-3" id="c3-forbidden" value="0">
+                            <button class="number-button-add character-3" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="20">
+                            <label class="bottom-input-label">Divine Epiphany</label>
+                        </div> 
+                        <div class="btn-group">
+                            <button class="number-button-sub character-3" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-3" id="c3-divine" value="0">
+                            <button class="number-button-add character-3" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="10">
+                            <label class="bottom-input-label">Card Conversion</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-3" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-3" id="c3-conversion" value="0">
+                            <button class="number-button-add character-3" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="1st: 0&#10;2nd: 10&#10;3rd: 30&#10;4th: 50&#10;5th: 70">
+                            <label class="bottom-input-label">Card Copy</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-3" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-3" id="c3-copy" value="0">
+                            <button class="number-button-add character-3" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="1st: 20&#10;2nd: 30&#10;3rd: 50&#10;4th: 70&#10;5th: 90">
+                            <label class="bottom-input-label">Base Kit Card Removal</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-3" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-3" id="c3-base-removal" value="0">
+                            <button class="number-button-add character-3" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="bottom-inputs">
+                        <div class="tooltip-wrapper" data-tooltip="1st: 0&#10;2nd: 10&#10;3rd: 30&#10;4th: 50&#10;5th: 70">
+                            <label class="bottom-input-label">Other Card Removal</label>
+                        </div>
+                        <div class="btn-group">
+                            <button class="number-button-sub character-3" onclick="this.previousElementSibling.value--">-</button>
+                            <input type="number" class="character-3" id="c3-other-removal" value="0">
+                            <button class="number-button-add character-3" onclick="this.previousElementSibling.previousElementSibling.value++">+</button>
+                        </div>
+                    </div>
+                    <div class="total-card">
+                        Max Cost: <span class="maxCost">90</span><br>
+                        Total: <span id="char3Total">0</span>
+
+                    </div>
+                </div>
+                
+                <!--<div class="bottom-inputs">
+                    <div class="bottom-input-wrapper">
+                        <label class="bottom-input-label">Additional 1</label>
+                        <input type="number" value="0">
+                    </div>
+                    <div class="bottom-input-wrapper">
+                        <label class="bottom-input-label">Additional 2</label>
+                        <input type="number" value="0">
+                    </div>
+                </div>-->
+            </div>
+
+
+        </div>
+    </div>
+
+
+</body>
+</html>
